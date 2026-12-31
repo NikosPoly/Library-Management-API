@@ -3,7 +3,6 @@ package com.library.libraryapp.service;
 import com.library.libraryapp.dto.user.EmployeeDTO;
 import com.library.libraryapp.exceptions.ResourceNotFoundException;
 import com.library.libraryapp.model.user.Employee;
-import com.library.libraryapp.model.user.Role;
 import com.library.libraryapp.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -98,28 +97,6 @@ public class EmployeeService {
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Employee with ID " + id + " not found."));
     }
-
-
-
-
-    /*public Employee updateEmployee(String id, Map<String, Object> updates) {
-        return employeeRepository.findById(id)
-                .map(existingEmployee -> {
-                    updates.forEach((key, value) -> {
-                        switch (key) {
-                            case "name" -> existingEmployee.setName((String) value);
-                            case "email" -> existingEmployee.setEmail((String) value);
-                            case "employeeId" -> existingEmployee.setEmployeeId((String) value);
-                            case "section" -> existingEmployee.setSection((String) value);
-                            case "role" -> existingEmployee.setRole(Role.valueOf((String) value));
-                            // add more cases for other fields if needed
-                        }
-                    });
-                    return employeeRepository.save(existingEmployee);
-                })
-                .orElse(null);
-    }*/
-
 
     public void deleteEmployee(String id) {
         if(employeeRepository.existsById(id)) {

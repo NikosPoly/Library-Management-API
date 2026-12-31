@@ -43,14 +43,6 @@ public class EmployeeController {
         return ResponseEntity.ok(employee);
     }
 
-    /*@PatchMapping("/{id}")
-    public ResponseEntity<Employee> updateEmployee(@PathVariable String id, @RequestBody Map<String, Object> updates) {
-        Employee updatedEmployee = employeeService.updateEmployee(id, updates);
-        return updatedEmployee != null
-                ? ResponseEntity.ok(updatedEmployee)
-                : ResponseEntity.notFound().build();
-    }*/
-
     @PatchMapping("/{id}")
     public ResponseEntity<Employee> updateEmployee(@PathVariable String id,@RequestBody EmployeeDTO patchDTO) {
         Employee updatedEmployee = employeeService.updateEmployee(id, patchDTO);

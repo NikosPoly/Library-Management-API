@@ -1,6 +1,5 @@
 package com.library.libraryapp.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 public class SectionDTO {

@@ -96,27 +96,6 @@ public class SectionService {
                 .orElseThrow(() -> new ResourceNotFoundException("Section with ID " + id + " not found."));
     }
 
-
-
-
-    /*public Section updateSection(String id, Map<String, Object> updates) {
-        return sectionRepository.findById(id)
-                .map(existingSection -> {
-                    updates.forEach((key, value) -> {
-                        switch (key) {
-                            case "name" -> existingSection.setName((String) value);
-                            case "description" -> existingSection.setDescription((String) value);
-                            case "bookIds" -> existingSection.setBookIds((List<String>) value);
-                            case "employeeIds" -> existingSection.setEmployeeIds((List<String>) value);
-                            // You can add more fields if needed
-                        }
-                    });
-                    return sectionRepository.save(existingSection);
-                })
-                .orElse(null);
-    }*/
-
-
     public void deleteSection(String id) {
         if(sectionRepository.existsById(id)){
             sectionRepository.deleteById(id);

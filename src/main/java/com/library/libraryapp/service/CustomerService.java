@@ -120,29 +120,6 @@ public class CustomerService {
                 .orElseThrow(() -> new ResourceNotFoundException("Customer with ID " + id + " not found."));
     }
 
-
-
-
-    /*public Customer updateCustomer(String id, Map<String, Object> updates) {
-        return customerRepository.findById(id)
-                .map(existingCustomer -> {
-                    updates.forEach((key, value) -> {
-                        switch (key) {
-                            case "name" -> existingCustomer.setName((String) value);
-                            case "email" -> existingCustomer.setEmail((String) value);
-                            case "customerId" -> existingCustomer.setCustomerId((String) value);
-                            case "gender" -> existingCustomer.setGender((String) value);
-                            case "phoneNumber" -> existingCustomer.setPhoneNumber((String) value);
-                            case "address" -> existingCustomer.setAddress((String) value);
-                            // add more cases for other fields as needed
-                        }
-                    });
-                    return customerRepository.save(existingCustomer);
-                })
-                .orElse(null);
-    }*/
-
-
     public void deleteCustomer(String id) {
         if(customerRepository.existsById(id)){
             customerRepository.deleteById(id);

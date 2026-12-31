@@ -48,12 +48,6 @@ public class BookController {
         return ResponseEntity.ok(book);
     }
 
-    /*@PatchMapping("/{id}")
-    public ResponseEntity<Book> updateBook(@PathVariable String id, @RequestBody Map<String, Object> updates) {
-        Book book = bookService.updateBook(id, updates);
-        return book != null ? ResponseEntity.ok(book) : ResponseEntity.notFound().build();
-    }*/
-
     @PatchMapping("/{id}")
     public ResponseEntity<Book> updateBook(@PathVariable String id,  @RequestBody BookDTO patchDTO) {
         Book book = bookService.updateBook(id, patchDTO);

@@ -47,14 +47,6 @@ public class LoanController {
         return ResponseEntity.ok(loan);
     }
 
-    /*@PatchMapping("/{id}")
-    public ResponseEntity<Loan> updateLoan(@PathVariable String id, @RequestBody Map<String, Object> updates) {
-        Loan updated = loanService.updateLoan(id, updates);
-        return updated != null
-                ? ResponseEntity.ok(updated)
-                : ResponseEntity.notFound().build();
-    }*/
-
     @PatchMapping("/{id}")
     public ResponseEntity<Loan> updateLoan(@PathVariable String id, @RequestBody LoanDTO patchDTO) {
         Loan updated = loanService.updateLoan(id, patchDTO);

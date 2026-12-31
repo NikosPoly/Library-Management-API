@@ -1,8 +1,6 @@
 package com.library.libraryapp.dto.user;
 
 import com.library.libraryapp.model.user.Role;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 public class EmployeeDTO extends UserDTO {
 

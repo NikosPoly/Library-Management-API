@@ -5,6 +5,8 @@ import com.library.libraryapp.exceptions.ResourceNotFoundException;
 import com.library.libraryapp.model.Loan;
 import com.library.libraryapp.model.book.Book;
 import com.library.libraryapp.repository.LoanRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +15,8 @@ import java.util.List;
 
 @Service
 public class LoanService {
+
+    private static final Logger log = LoggerFactory.getLogger(LoanService.class);
 
     private final LoanRepository loanRepository;
     private final CustomerService customerService;
@@ -52,7 +56,7 @@ public class LoanService {
     public Loan updateLoan(String id, Loan updatedLoan) {
         return loanRepository.findById(id)
                 .map(existingLoan -> {
-                    System.out.println("Before update: " + existingLoan);
+                    log.debug("Updating loan {}", id);
 
                     existingLoan.setBookId(updatedLoan.getBookId());
                     existingLoan.setCustomerId(updatedLoan.getCustomerId());
@@ -124,33 +128,6 @@ public class LoanService {
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Loan with ID " + id + " not found."));
     }
-
-
-
-
-
-    /*public Loan updateLoan(String id, Map<String, Object> updates) {
-        return loanRepository.findById(id)
-                .map(existingLoan -> {
-                    updates.forEach((key, value) -> {
-                        switch (key) {
-                            case "bookId" -> existingLoan.setBookId((String) value);
-                            case "customerId" -> existingLoan.setCustomerId((String) value);
-                            case "loanDate" -> existingLoan.setLoanDate(LocalDate.parse((String) value));
-                            case "dueDate" -> existingLoan.setDueDate(LocalDate.parse((String) value));
-                            case "returnDate" -> existingLoan.setReturnDate(LocalDate.parse((String) value));
-                            case "returned" -> existingLoan.setReturned((Boolean) value);
-                            // You can ignore unknown keys or log them
-                        }
-                    });
-
-                    return loanRepository.save(existingLoan);
-                })
-                .orElse(null);
-    }*/
-
-
-
 
     /*public void deleteLoan(String id) {
         if (loanRepository.existsById(id)) {

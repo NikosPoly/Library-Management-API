@@ -1,8 +1,6 @@
 package com.library.libraryapp.dto.book;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
 
 public class ScienceBookDTO extends BookDTO {
 

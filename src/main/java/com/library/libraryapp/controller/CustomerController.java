@@ -44,14 +44,6 @@ public class CustomerController {
         return ResponseEntity.ok(customer);
     }
 
-    /*@PatchMapping("/{id}")
-    public ResponseEntity<Customer> updateCustomer(@PathVariable String id, @RequestBody Map<String, Object> updates) {
-        Customer updatedCustomer = customerService.updateCustomer(id, updates);
-        return updatedCustomer != null
-                ? ResponseEntity.ok(updatedCustomer)
-                : ResponseEntity.notFound().build();
-    }*/
-
     @PatchMapping("/{id}")
     public ResponseEntity<Customer> updateCustomer(@PathVariable String id, @RequestBody CustomerDTO patchDTO) {
         Customer updatedCustomer = customerService.updateCustomer(id, patchDTO);

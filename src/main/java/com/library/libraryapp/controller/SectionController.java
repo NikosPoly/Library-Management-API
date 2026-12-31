@@ -47,12 +47,6 @@ public class SectionController {
         return ResponseEntity.ok(section);
     }
 
-    /*@PatchMapping("/{id}")
-    public ResponseEntity<Section> updateSection(@PathVariable String id, @RequestBody Map<String, Object> updates) {
-        Section updatedSection = sectionService.updateSection(id, updates);
-        return updatedSection != null ? ResponseEntity.ok(updatedSection) : ResponseEntity.notFound().build();
-    }*/
-
     @PatchMapping("/{id}")
     public ResponseEntity<Section> updateSection(@PathVariable String id, @RequestBody SectionDTO patchDTO) {
         Section updatedSection = sectionService.updateSection(id, patchDTO);
