@@ -37,6 +37,12 @@ src/main/java/com/library/libraryapp/
 5. Run `LibraryApplication.java`
 6. Verify the application is running at `http://localhost:8080`
 
+## Running tests
+
+Run `./mvnw test` with JDK 25 (or `mvnw.cmd test` on Windows). No running MongoDB instance is required.
+
+The service tests use Mockito to isolate storage. They cover JSON binding and stock changes in `BookService`, plus borrowing, returning and deleting loans in `LoanService`. Run just these tests with `./mvnw -Dtest=BookServiceTest,LoanServiceTest test`.
+
 ## Author
 
 Developed by [NikosPoly](https://github.com/NikosPoly)
